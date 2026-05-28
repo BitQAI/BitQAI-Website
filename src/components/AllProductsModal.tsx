@@ -189,25 +189,30 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
             </div>
             <div className="p-6">
               {detailMedia.mode === 'images' && detailMedia.project.detailImages && (
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setZoomMediaUrl(detailMedia.project.detailImages![activeImageIndex])}
-                    className="w-full rounded-xl overflow-hidden border border-gray-100 bg-gray-50"
-                  >
-                    <img src={detailMedia.project.detailImages[activeImageIndex]} alt="detail" className="w-full h-[360px] object-cover" />
-                  </button>
-                  <div className="mt-4 grid grid-cols-4 gap-3">
+                <div className="flex gap-4">
+                  {/* Left Thumbnails */}
+                  <div className="w-24 flex-shrink-0 flex flex-col gap-2 max-h-[600px] overflow-y-auto">
                     {detailMedia.project.detailImages.map((img, i) => (
                       <button
                         key={img}
                         type="button"
                         onClick={() => setActiveImageIndex(i)}
-                        className={`rounded-lg overflow-hidden border ${i === activeImageIndex ? 'border-primary-500' : 'border-gray-200'}`}
+                        className={`rounded-lg overflow-hidden border transition-all shrink-0 w-full h-24 ${i === activeImageIndex ? 'border-primary-500 border-2' : 'border-gray-200'}`}
                       >
-                        <img src={img} alt={`thumb-${i}`} className="w-full h-20 object-cover" />
+                        <img src={img} alt={`thumb-${i}`} className="w-full h-full object-cover" />
                       </button>
                     ))}
+                  </div>
+                  
+                  {/* Main Image */}
+                  <div className="flex-1">
+                    <button
+                      type="button"
+                      onClick={() => setZoomMediaUrl(detailMedia.project.detailImages![activeImageIndex])}
+                      className="w-full rounded-xl overflow-hidden border border-gray-100 bg-gray-50 inline-flex items-center justify-center"
+                    >
+                      <img src={detailMedia.project.detailImages[activeImageIndex]} alt="detail" className="w-full max-h-[600px] object-contain" />
+                    </button>
                   </div>
                 </div>
               )}
