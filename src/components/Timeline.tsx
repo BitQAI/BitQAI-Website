@@ -1,15 +1,41 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { mockTimeline, mockProjects } from '../data/mock';
-import { Code2, ShieldCheck, Cloud, Smartphone, Brain, type LucideIcon } from 'lucide-react';
-import { cn } from '../lib/utils';
+import {
+  Code2,
+  ShieldCheck,
+  Cloud,
+  Smartphone,
+  Brain,
+  HeartPulse,
+  GraduationCap,
+  Bot,
+  Camera,
+  Cpu,
+  Store,
+  Stethoscope,
+  Activity,
+  type LucideIcon
+} from "lucide-react";
+
+import { cn } from "../lib/utils";
 
 const iconMap: Record<string, LucideIcon> = {
   Code2,
   ShieldCheck,
   Cloud,
   Smartphone,
-  Brain
+  Brain,
+
+  // 项目新增补齐
+  HeartPulse,
+  GraduationCap,
+  Bot,
+  Camera,
+  Cpu,
+  Store,
+  Stethoscope,
+  Activity
 };
 
 export function Timeline() {
@@ -23,8 +49,8 @@ export function Timeline() {
           transition={{ duration: 0.6 }}
           className="text-center mb-24"
         >
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-4 tracking-tight">Milestones of Innovation</h2>
-          <p className="text-gray-500 max-w-2xl mx-auto">Relentless pursuit of defining the modern technology landscape.</p>
+          <h2 className="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-4 tracking-tight">项目里程碑</h2>
+          <p className="text-gray-500 max-w-2xl mx-auto">持续探索技术边界，构建面向未来的产品与能力。</p>
         </motion.div>
 
         {/* Removed overflow-hidden to allow tooltips and hover effects to flow naturally */}
@@ -44,7 +70,10 @@ export function Timeline() {
           {/* Nodes Container */}
           <div className="relative flex justify-between w-full z-10 font-sans">
             {mockTimeline.map((item, idx) => {
-              const Icon = iconMap[item.logo] || Cloud;
+              const project = mockProjects.find(p => p.id === item.projectId);
+              if (!project) return null;
+
+              const Icon = iconMap[project.logo] || Cloud;
               const isTop = idx % 2 === 0;
 
               return (
@@ -73,7 +102,7 @@ export function Timeline() {
                       isTop ? "top-full h-4 md:h-8" : "bottom-full h-4 md:h-8"
                     )} />
 
-                    <div className="text-xl md:text-2xl font-display font-bold text-gray-900 group-hover:text-primary-600 transition-colors drop-shadow-sm">{item.date}</div>
+                    <div className="text-xl md:text-2xl font-display font-bold text-gray-900 group-hover:text-primary-600 transition-colors drop-shadow-sm">{project.publishDate}</div>
                     
                     {/* Rich Product Card (Appears on hover) */}
                     <div className={cn(
@@ -87,20 +116,14 @@ export function Timeline() {
                       )} style={{ zIndex: 1 }}/>
 
                       <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100 relative z-10 w-full h-full text-left">
-                        {(() => {
-                          const project = mockProjects.find(p => p.id === item.projectId);
-                          if (!project) return null;
-                          return (
-                            <div className="h-32 w-full relative overflow-hidden">
-                              <img src={project.imageUrl} alt={project.name} className="object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-110" />
-                              <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent" />
-                              <div className="absolute bottom-3 left-4 text-white font-display font-bold text-lg">{project.name}</div>
-                            </div>
-                          );
-                        })()}
+                        <div className="h-32 w-full relative overflow-hidden">
+                          <img src={project.imageUrl} alt={project.name} className="object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-110" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent" />
+                          <div className="absolute bottom-3 left-4 text-white font-display font-bold text-lg">{project.name}</div>
+                        </div>
                         <div className="p-4 relative bg-white">
-                          <div className="text-xs text-primary-600 font-bold tracking-widest uppercase mb-2">{item.date} Milestone</div>
-                          <div className="text-gray-600 leading-relaxed font-light text-sm">{item.description}</div>
+                          <div className="text-xs text-primary-600 font-bold tracking-widest uppercase mb-2">{project.publishDate} Milestone</div>
+                          <div className="text-gray-600 leading-relaxed font-light text-sm">{project.description}</div>
                         </div>
                       </div>
                     </div>

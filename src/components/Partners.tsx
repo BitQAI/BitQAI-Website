@@ -20,7 +20,7 @@ export function Partners() {
   return (
     <section className="py-24 bg-white overflow-hidden border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-6 mb-12 text-center">
-        <h2 className="text-2xl font-display text-gray-400 font-medium tracking-wide">Trusted by Global Innovators</h2>
+        <h2 className="text-2xl font-display text-gray-400 font-medium tracking-wide">与全球创新力量同行</h2>
       </div>
 
       <div className="relative flex flex-col gap-8 group">
@@ -31,7 +31,7 @@ export function Partners() {
         <div className="absolute top-0 right-0 bottom-0 w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
         {/* Marquee Row 1 (LTR) */}
-        <div className="flex animate-[marquee-left_30s_linear_infinite] group-hover:[animation-play-state:paused] w-max">
+        <div className="flex animate-[marquee-left_180s_linear_infinite] group-hover:[animation-play-state:paused] w-max">
           {row1.map((partner, idx) => {
             const Icon = iconMap[partner.logo] || Globe;
             return (
@@ -47,7 +47,7 @@ export function Partners() {
         </div>
 
         {/* Marquee Row 2 (RTL) */}
-        <div className="flex animate-[marquee-right_30s_linear_infinite] group-hover:[animation-play-state:paused] w-max">
+        <div className="flex animate-[marquee-right_185s_linear_infinite] group-hover:[animation-play-state:paused] w-max">
           {row2.map((partner, idx) => {
             const Icon = iconMap[partner.logo] || Globe;
             return (
@@ -63,7 +63,7 @@ export function Partners() {
         </div>
         
         {/* Marquee Row 3 (LTR) */}
-        <div className="flex animate-[marquee-left_35s_linear_infinite] group-hover:[animation-play-state:paused] w-max">
+        <div className="flex animate-[marquee-left_190s_linear_infinite] group-hover:[animation-play-state:paused] w-max">
           {row3.map((partner, idx) => {
             const Icon = iconMap[partner.logo] || Globe;
             return (

@@ -1,6 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useAnimation } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -68,7 +67,7 @@ export function Hero() {
           className="object-cover w-full h-full scale-105"
         >
           <source 
-            src="https://static.alibabagroup.com/static/da78a56f-a7c3-499d-bf10-239569640ff5.mp4" 
+            src="/website-homepage-video.mp4" 
             type="video/mp4" 
           />
         </video>
@@ -80,16 +79,27 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white tracking-tight mb-12 drop-shadow-2xl"
-          style={{ textShadow: "0 4px 20px rgba(0,0,0,0.6)" }}
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-3xl font-display font-bold text-white tracking-normal mb-3 leading-[.15] md:leading-[1.2] drop-shadow-2xl"
+          style={{ textShadow: "0 4px 18px rgba(0,0,0,0.55)" }}
         >
-          Crafting Digital Excellence, <span className="text-primary-500">Together.</span>
+          <span className="block"></span>
+          <span className="block mt-6 text-white">用AI重塑效率边界，让所有的想法，<span className="text-orange-500">触手可及</span></span>
         </motion.h1>
-        
-        <motion.div
+
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+          className="text-2xl sm:text-2xl md:text-3xl lg:text-2xl text-white/80 max-w-2xl mx-auto leading-tight mb-14 font-display font-semibold"
+
+        >
+          Make every idea within reach
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 relative"
         >
           {/* Simulated Cursor */}
@@ -127,7 +137,7 @@ export function Hero() {
             {/* Animated outer ring for more explicit CTA */}
             <div className="absolute inset-0 rounded-full border-2 border-primary-500 animate-ping opacity-60" style={{ animationDuration: '3s' }} />
             
-            <span className="relative z-10 tracking-[0.2em] uppercase text-base sm:text-lg font-display font-bold">Get Started</span>
+            <span className="relative z-10 tracking-[0.2em] uppercase text-sm sm:text-sm font-display font-semibold">开始体验</span>
           </motion.a>
         </motion.div>
       </div>
@@ -151,3 +161,4 @@ export function Hero() {
     </div>
   );
 }
+

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageCircle, X, QrCode } from 'lucide-react';
+import { MessageCircle, X, QrCode, Phone } from 'lucide-react';
 
 export function WeChatWidget() {
   const [isVisible, setIsVisible] = useState(true);
@@ -38,12 +38,23 @@ export function WeChatWidget() {
               <div className="w-10 h-10 bg-[#07C160]/10 rounded-full flex items-center justify-center text-[#07C160] mb-3">
                 <QrCode className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-gray-800 tracking-tight mb-1 text-sm">WeChat Support</h4>
-              <p className="text-[11px] text-gray-500 mb-4 leading-relaxed tracking-wide">Scan to chat with our product experts instantly.</p>
-              <div className="w-full aspect-square bg-[#f8f9fa] rounded-xl border border-gray-100 p-2">
-                {/* Decorative QR code pattern block */}
+              <h4 className="font-bold text-gray-800 tracking-tight mb-1 text-sm">欢迎扫码咨询</h4>
+              <div className="w-full aspect-square bg-[#f8f9fa] rounded-xl border border-gray-100 p-2 mb-4">
                 <div className="w-full h-full border border-gray-200 rounded flex items-center justify-center overflow-hidden">
-                   <div className="w-[150%] h-[150%] bg-[repeating-conic-gradient(#000_0_90deg,#fff_0_180deg)] bg-[size:8px_8px] opacity-20" />
+                  <img
+                    src="/wechat-qrcode.jpg"
+                    alt="微信二维码"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-center text-center">
+                <div className="w-8 h-8 bg-[#07C160]/10 rounded-full flex items-center justify-center text-[#07C160] mr-2">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-[16px] text-gray-500 leading-relaxed tracking-wide">15323411996</p>
+                  <p className="text-[14px] text-gray-400">(微信同号)</p>
                 </div>
               </div>
             </div>

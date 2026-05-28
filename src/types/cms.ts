@@ -9,6 +9,9 @@ export interface Project {
   description: string;
   publishDate: string;
   tags: string[];
+  trialUrl?: string;
+  detailImages?: string[];
+  detailVideoUrl?: string;
 }
 
 export interface TimelineItem {

@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ArrowRight, Cloud, ShoppingCart, Truck, ShieldCheck, MessageSquare, ShoppingBag, type LucideIcon } from 'lucide-react';
+import { X, ArrowRight, Cloud, ShoppingCart, Truck, ShieldCheck, MessageSquare, ShoppingBag, ExternalLink, type LucideIcon } from 'lucide-react';
 import { mockProjects } from '../data/mock';
+import type { Project } from '../types/cms';
 
 const iconMap: Record<string, LucideIcon> = {
   Cloud, ShoppingCart, Truck, ShieldCheck, MessageSquare, ShoppingBag
@@ -13,6 +14,22 @@ interface Props {
 }
 
 export function AllProductsModal({ isOpen, onClose }: Props) {
+  const [detailMedia, setDetailMedia] = React.useState<{ project: Project; mode: 'images' | 'video' } | null>(null);
+  const [activeImageIndex, setActiveImageIndex] = React.useState(0);
+  const [zoomMediaUrl, setZoomMediaUrl] = React.useState<string | null>(null);
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+
+  const openDetails = (project: Project) => {
+    if (project.detailImages && project.detailImages.length > 0) {
+      setDetailMedia({ project, mode: 'images' });
+      setActiveImageIndex(0);
+      return;
+    }
+    if (project.detailVideoUrl) {
+      setDetailMedia({ project, mode: 'video' });
+    }
+  };
+
   // Prevent body scrolling when modal is open
   React.useEffect(() => {
     if (isOpen) {
@@ -26,6 +43,7 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
   }, [isOpen]);
 
   return (
+    <>
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
@@ -49,8 +67,8 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
             {/* Header */}
             <div className="flex items-center justify-between p-6 px-8 border-b border-gray-100 bg-white sticky top-0 z-10">
               <div>
-                <h3 className="text-2xl font-display font-bold text-gray-900">Explore All Platforms</h3>
-                <p className="text-gray-500 text-sm mt-1">Discover our comprehensive enterprise ecosystem.</p>
+                <h3 className="text-2xl font-display font-bold text-gray-900">探索全部平台</h3>
+                <p className="text-gray-500 text-sm mt-1">一站式了解我们的产品矩阵与核心能力</p>
               </div>
               <button
                 onClick={onClose}
@@ -79,9 +97,9 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
                           <img src={project.imageUrl} alt={project.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                         )}
                         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
-                        <div className="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 backdrop-blur flex items-center justify-center text-primary-600 shadow-sm">
+                        {/* <div className="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 backdrop-blur flex items-center justify-center text-primary-600 shadow-sm">
                           <Icon className="w-4 h-4" />
-                        </div>
+                        </div> */}
                       </div>
 
                       {/* Content */}
@@ -107,9 +125,28 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
                             ))}
                           </div>
                           
-                          {/* Animated Arrow */}
-                          <div className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-primary-500 group-hover:text-white group-hover:border-transparent transition-all">
-                            <ArrowRight className="w-4 h-4" />
+                          <div className="flex items-center gap-2">
+                            {project.trialUrl && (
+                              <a
+                                href={project.trialUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-primary-500 text-white text-xs font-medium hover:bg-primary-600 transition-colors"
+                              >
+                                试用
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                            {((project.detailImages && project.detailImages.length > 0) || project.detailVideoUrl) && (
+                              <button
+                                type="button"
+                                onClick={() => openDetails(project)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-white border border-gray-200 text-gray-700 text-xs font-medium hover:bg-gray-50 transition-colors"
+                              >
+                                查看详情
+                                <ArrowRight className="w-3 h-3" />
+                              </button>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -123,5 +160,106 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
         </div>
       )}
     </AnimatePresence>
+
+    <AnimatePresence>
+      {detailMedia && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDetailMedia(null)}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            className="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+              <div className="text-lg font-semibold text-gray-900">{detailMedia.project.name}</div>
+              <button
+                type="button"
+                onClick={() => setDetailMedia(null)}
+                className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-6">
+              {detailMedia.mode === 'images' && detailMedia.project.detailImages && (
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setZoomMediaUrl(detailMedia.project.detailImages![activeImageIndex])}
+                    className="w-full rounded-xl overflow-hidden border border-gray-100 bg-gray-50"
+                  >
+                    <img src={detailMedia.project.detailImages[activeImageIndex]} alt="detail" className="w-full h-[360px] object-cover" />
+                  </button>
+                  <div className="mt-4 grid grid-cols-4 gap-3">
+                    {detailMedia.project.detailImages.map((img, i) => (
+                      <button
+                        key={img}
+                        type="button"
+                        onClick={() => setActiveImageIndex(i)}
+                        className={`rounded-lg overflow-hidden border ${i === activeImageIndex ? 'border-primary-500' : 'border-gray-200'}`}
+                      >
+                        <img src={img} alt={`thumb-${i}`} className="w-full h-20 object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {detailMedia.mode === 'video' && detailMedia.project.detailVideoUrl && (
+                <button
+                  type="button"
+                  onClick={() => setZoomMediaUrl(detailMedia.project.detailVideoUrl!)}
+                  className="w-full rounded-xl overflow-hidden border border-gray-100 bg-black"
+                >
+                  <video
+                    ref={videoRef}
+                    src={detailMedia.project.detailVideoUrl}
+                    controls
+                    muted
+                    loop
+                    className="w-full h-[420px] object-cover"
+                    onMouseEnter={() => { void videoRef.current?.play(); }}
+                    onMouseLeave={() => { videoRef.current?.pause(); }}
+                  />
+                </button>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+
+    <AnimatePresence>
+      {zoomMediaUrl && (
+        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomMediaUrl(null)}
+            className="absolute inset-0 bg-black/80"
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="relative w-full max-w-5xl"
+          >
+            {zoomMediaUrl.endsWith('.mp4') ? (
+              <video src={zoomMediaUrl} controls autoPlay className="w-full max-h-[85vh] rounded-xl bg-black" />
+            ) : (
+              <img src={zoomMediaUrl} alt="zoom media" className="w-full max-h-[85vh] object-contain rounded-xl bg-black" />
+            )}
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+    </>
   );
 }

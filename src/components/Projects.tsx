@@ -1,9 +1,9 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { mockProjects } from '../data/mock';
-import { ArrowRight, Cloud, ShoppingCart, Truck, ShieldCheck, MessageSquare, ShoppingBag, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Cloud, ShoppingCart, Truck, ShieldCheck, MessageSquare, ShoppingBag, ExternalLink, X, type LucideIcon } from 'lucide-react';
+import type { Project } from '../types/cms';
 
-// A simple Icon mapping tool
 const iconMap: Record<string, LucideIcon> = {
   Cloud,
   ShoppingCart,
@@ -13,20 +13,50 @@ const iconMap: Record<string, LucideIcon> = {
   ShoppingBag
 };
 
+type DetailMedia = {
+  project: Project;
+  mode: 'images' | 'video';
+};
+
 export function Projects({ onExploreAll }: { onExploreAll?: () => void }) {
+  const [detailMedia, setDetailMedia] = React.useState<DetailMedia | null>(null);
+  const [activeImageIndex, setActiveImageIndex] = React.useState(0);
+  const [zoomMediaUrl, setZoomMediaUrl] = React.useState<string | null>(null);
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+
+  React.useEffect(() => {
+    if (detailMedia?.mode === 'images') {
+      setActiveImageIndex(0);
+    }
+  }, [detailMedia]);
+
+  const openDetails = (project: Project) => {
+    if (project.detailImages && project.detailImages.length > 0) {
+      setDetailMedia({ project, mode: 'images' });
+      return;
+    }
+    if (project.detailVideoUrl) {
+      setDetailMedia({ project, mode: 'video' });
+    }
+  };
+
+  const closeDetails = () => {
+    setDetailMedia(null);
+    setZoomMediaUrl(null);
+  };
+
   return (
-    <section id="projects" className="py-32 bg-gray-50">
+    <section id="projects" className="py-22 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6">
-        
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-6">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-primary-500 font-semibold tracking-wider uppercase text-sm mb-3">Ecosystem</h2>
-            <h3 className="text-4xl md:text-5xl font-display font-bold text-gray-900 tracking-tight">Core Platforms</h3>
+            <h2 className="text-primary-500 font-semibold tracking-wider uppercase text-sm mb-3">2020-2026</h2>
+            <h3 className="text-3xl md:text-4xl font-display font-bold text-gray-900 tracking-tight">产品案例</h3>
           </motion.div>
           <motion.button
             onClick={(e) => { e.preventDefault(); onExploreAll?.(); }}
@@ -36,15 +66,16 @@ export function Projects({ onExploreAll }: { onExploreAll?: () => void }) {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-2 text-primary-600 font-medium hover:text-primary-700 group cursor-pointer"
           >
-            Explore all products
+            查看更多案例
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </motion.button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {mockProjects.map((project, idx) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {mockProjects.slice(0, 4).map((project, idx) => {
             const Icon = iconMap[project.logo] || Cloud;
-            
+            const hasDetail = Boolean((project.detailImages && project.detailImages.length > 0) || project.detailVideoUrl);
+
             return (
               <motion.div
                 key={project.id}
@@ -52,50 +83,179 @@ export function Projects({ onExploreAll }: { onExploreAll?: () => void }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group relative bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-500 flex flex-col h-full overflow-hidden cursor-pointer"
+                className="group relative bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-500 flex flex-col h-full overflow-hidden"
               >
-                {/* Decorative background element on hover */}
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary-50/50 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
-                
+
                 <div className="relative z-10 flex-1 flex flex-col">
                   {project.imageUrl ? (
                     <div className="w-full h-48 mb-6 rounded-2xl overflow-hidden relative bg-gray-100 shrink-0">
                       <img src={project.imageUrl} alt={project.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                      <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/90 backdrop-blur flex items-center justify-center text-primary-500 shadow-sm transition-transform duration-300 group-hover:-rotate-6">
-                        <Icon className="w-5 h-5" />
-                      </div>
+                      {(project.trialUrl || hasDetail) && (
+                        <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center px-4">
+                          <div className="flex gap-3">
+                            {project.trialUrl && (
+                              <a
+                                href={project.trialUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-primary-500 text-white text-xs font-medium hover:bg-primary-600 transition-colors"
+                              >
+                                试用
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                            {hasDetail && (
+                              <button
+                                type="button"
+                                onClick={() => openDetails(project)}
+                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white text-gray-800 text-xs font-medium hover:bg-gray-100 transition-colors"
+                              >
+                                查看详情
+                                <ArrowRight className="w-3 h-3" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="w-14 h-14 bg-gray-50 group-hover:bg-primary-500 text-gray-600 group-hover:text-white transition-all duration-300 rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:shadow-md">
                       <Icon className="w-7 h-7" />
                     </div>
                   )}
-                  <h4 className="text-2xl tracking-tight font-display font-bold text-gray-900 mb-3">{project.name}</h4>
-                  <p className="text-sm text-gray-500 leading-relaxed line-clamp-3 mb-6 flex-1">
-                    {project.description}
-                  </p>
+                  <h4 className="text-xl tracking-tight font-display font-bold text-gray-900 mb-3">{project.name}</h4>
+                  <p className="text-sm text-gray-500 leading-relaxed line-clamp-3 mb-6 flex-1">{project.description}</p>
                 </div>
-                
+
                 <div className="relative z-10 flex items-center justify-between mt-auto">
                   <div className="flex flex-wrap gap-2">
-                    {project.tags.slice(0, 2).map((tag, tIdx) => (
+                    {project.tags.slice(0, 6).map((tag, tIdx) => (
                       <span key={tIdx} className="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full group-hover:bg-white transition-colors">
                         {tag}
                       </span>
                     ))}
                   </div>
-                  
-                  {/* Action Cue */}
-                  <div className="w-8 h-8 rounded-full bg-primary-50 text-primary-500 flex items-center justify-center opacity-0 -rotate-45 -translate-x-4 group-hover:translate-x-0 group-hover:rotate-0 group-hover:opacity-100 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
+
+                  {/* <div className="w-8 h-8 rounded-full bg-primary-50 text-primary-500 flex items-center justify-center opacity-0 -rotate-45 -translate-x-4 group-hover:translate-x-0 group-hover:rotate-0 group-hover:opacity-100 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
                     <ArrowRight className="w-4 h-4" />
-                  </div>
+                  </div> */}
                 </div>
-                
               </motion.div>
             );
           })}
         </div>
       </div>
+
+      <AnimatePresence>
+        {detailMedia && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeDetails}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              className="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl"
+            >
+              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+                <div>
+                  <div className="text-lg font-semibold text-gray-900">{detailMedia.project.name}</div>
+                  <div className="text-xs text-gray-500">{detailMedia.mode === 'images' ? '图片详情' : '视频详情'}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeDetails}
+                  className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-6">
+                {detailMedia.mode === 'images' && detailMedia.project.detailImages && (
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setZoomMediaUrl(detailMedia.project.detailImages![activeImageIndex])}
+                      className="w-full rounded-xl overflow-hidden border border-gray-100 bg-gray-50"
+                    >
+                      <img
+                        src={detailMedia.project.detailImages[activeImageIndex]}
+                        alt={`${detailMedia.project.name} detail`}
+                        className="w-full h-[360px] object-cover"
+                      />
+                    </button>
+                    <div className="mt-4 grid grid-cols-4 gap-3">
+                      {detailMedia.project.detailImages.map((img, i) => (
+                        <button
+                          key={img}
+                          type="button"
+                          onClick={() => setActiveImageIndex(i)}
+                          className={`rounded-lg overflow-hidden border ${i === activeImageIndex ? 'border-primary-500' : 'border-gray-200'}`}
+                        >
+                          <img src={img} alt={`thumb-${i}`} className="w-full h-20 object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {detailMedia.mode === 'video' && detailMedia.project.detailVideoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setZoomMediaUrl(detailMedia.project.detailVideoUrl!)}
+                    className="w-full rounded-xl overflow-hidden border border-gray-100 bg-black"
+                  >
+                    <video
+                      ref={videoRef}
+                      src={detailMedia.project.detailVideoUrl}
+                      controls
+                      muted
+                      loop
+                      className="w-full h-[420px] object-cover"
+                      onMouseEnter={() => { void videoRef.current?.play(); }}
+                      onMouseLeave={() => { videoRef.current?.pause(); }}
+                    />
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {zoomMediaUrl && (
+          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setZoomMediaUrl(null)}
+              className="absolute inset-0 bg-black/80"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="relative w-full max-w-5xl"
+            >
+              {zoomMediaUrl.endsWith('.mp4') ? (
+                <video src={zoomMediaUrl} controls autoPlay className="w-full max-h-[85vh] rounded-xl bg-black" />
+              ) : (
+                <img src={zoomMediaUrl} alt="zoom media" className="w-full max-h-[85vh] object-contain rounded-xl bg-black" />
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

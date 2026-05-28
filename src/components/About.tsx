@@ -27,10 +27,10 @@ export function About() {
           className="text-center max-w-3xl mx-auto mb-20"
         >
           <h2 className="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-6 tracking-tight">
-            Engineering Digital Value
+            用技术创造可持续价值
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed font-light">
-            We are a premier software development studio dedicated to transforming complex challenges into elegant, resilient code. From cutting-edge cloud infrastructure to seamless product design, we build the future of software.
+            我们专注于企业级软件研发，擅长把复杂业务拆解为稳定、可扩展、易维护的数字化系统。从架构设计到产品落地，以工程能力推动业务持续增长。
           </p>
         </motion.div>
 

@@ -26,10 +26,10 @@ export function Process() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-20 md:mb-32"
         >
-          <div className="text-primary-600 font-semibold tracking-widest uppercase text-sm mb-4">Co-creation Journey</div>
-          <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-6">Seamless Delivery Process</h2>
-          <p className="text-lg text-gray-500 font-light">
-            We follow a transparent, agile lifecycle to ensure every product we deliver exceeds enterprise expectations.
+          <div className="text-primary-600 font-semibold tracking-widest uppercase text-sm mb-4">让您的想法触手可及</div>
+          <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-6">产品共创流程</h2>
+          <p className="text-lg text-gray-500 font-normal leading-relaxed">
+            规范化的商务对接流程，专业、快速、高效以确保交付的每一款产品都能超越您的预期
           </p>
         </motion.div>
 
@@ -120,7 +120,7 @@ export function Process() {
             {/* Animated pulse ring */}
             <div className="absolute inset-0 rounded-full border-2 border-primary-400 animate-ping opacity-30" style={{ animationDuration: '2.5s' }} />
             
-            <span className="relative z-10 tracking-wide">Request a Project Quote</span>
+            <span className="relative z-10 tracking-wide">项目评估报价</span>
             <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1.5 transition-transform" />
           </a>
         </motion.div>
