@@ -4,7 +4,7 @@ import { Mail, Phone, QrCode } from 'lucide-react';
 import { mockContactInfo, mockSocialLinks } from '../data/mock';
 
 export function Contact() {
-  const consultationQrUrl = `/wechat-qrcode.jpg`;
+  const consultationQrUrl = `http://files.bitqai.com/website/wechat-qrcode.jpg`;
 
   const [formData, setFormData] = useState({
     name: '',

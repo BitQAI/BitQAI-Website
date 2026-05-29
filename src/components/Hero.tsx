@@ -67,7 +67,7 @@ export function Hero() {
           className="object-cover w-full h-full scale-105"
         >
           <source 
-            src="/website-homepage-video.mp4" 
+            src="http://files.bitqai.com/website/website-homepage-video.mp4" 
             type="video/mp4" 
           />
         </video>

@@ -32,7 +32,7 @@ export function Footer() {
             <div className="flex items-center gap-3 mb-5">
               <div className="w-11 h-11 rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden flex items-center justify-center">
                 <img
-                  src="/favicon.ico"
+                  src="http://files.bitqai.com/website/favicon.ico"
                   alt="BitQAI Logo"
                   className="w-7 h-7 object-contain"
                   onError={(e) => {
@@ -75,23 +75,36 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="text-xs md:text-sm text-gray-400">
-            Copyright  © 2020-{new Date().getFullYear()} BitQAI 保留所有权利 官方网站：<a href="https://www.bitqai.com" className="text-primary-500 hover:underline">www.bitqai.com</a>
-          </p>
-          <p className="text-xs md:text-sm text-gray-400">
-            联系电话：<a href={`tel:${mockContactInfo.phone}`} className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">{mockContactInfo.phone}（微信同号）</a>
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href="#" className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">
-              使用条款
-            </a>
-            <a href="#" className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">
-              隐私政策
-            </a>
-            <a href="#" className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">
-              法律信息
-            </a>
+        <div className="mt-12 pt-6 border-t border-gray-200">
+          <div className="flex items-center justify-between gap-4 whitespace-nowrap overflow-x-auto">
+            <p className="text-xs md:text-sm text-gray-400 flex-shrink-0">
+              Copyright  © 2020-{new Date().getFullYear()} BitQAI 保留所有权利 官方网站：<a href="https://www.bitqai.com" className="text-primary-500 hover:underline">www.bitqai.com</a>
+            </p>
+            <p className="text-xs md:text-sm text-gray-400 flex-shrink-0">
+              联系电话：<a href={`tel:${mockContactInfo.phone}`} className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">{mockContactInfo.phone}（微信同号）</a>
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href="#" className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">
+                使用条款
+              </a>
+              <a href="#" className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">
+                隐私政策
+              </a>
+              <a href="#" className="text-xs md:text-sm text-gray-400 hover:text-primary-500 transition-colors">
+                法律信息
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-3">
+            <div className="text-xs text-gray-400 flex items-center gap-3 flex-wrap">
+              <span className="slide-text">ICP备案/许可证号：</span>
+              <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" className="slide with-img flex items-center gap-2 whitespace-nowrap mr-2">琼ICP备2026007464号-1</a>
+              <a href="https://beian.mps.gov.cn/#/query/webSearch?code=46020002000427" target="_blank" rel="nofollow noopener noreferrer" data-hotrep="hp.footer.bottom.beian" className="slide with-img flex items-center gap-2 whitespace-nowrap mr-2">
+                <img src="https://qcloudimg.tencent-cloud.cn/raw/eed02831a0e201b8d794c8282c40cf2e.png" alt="公安备案" className="w-4 h-4 flex-shrink-0" />
+                <span>琼公网安备46020002000427号</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

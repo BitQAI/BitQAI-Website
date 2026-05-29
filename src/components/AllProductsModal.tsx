@@ -19,14 +19,18 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
   const [zoomMediaUrl, setZoomMediaUrl] = React.useState<string | null>(null);
   const videoRef = React.useRef<HTMLVideoElement | null>(null);
 
+  const detailHasImages = detailMedia?.project.detailImages?.length > 0;
+  const detailHasVideo = Boolean(detailMedia?.project.detailVideoUrl);
+
   const openDetails = (project: Project) => {
-    if (project.detailImages && project.detailImages.length > 0) {
-      setDetailMedia({ project, mode: 'images' });
+    if (project.detailVideoUrl) {
+      setDetailMedia({ project, mode: 'video' });
       setActiveImageIndex(0);
       return;
     }
-    if (project.detailVideoUrl) {
-      setDetailMedia({ project, mode: 'video' });
+    if (project.detailImages && project.detailImages.length > 0) {
+      setDetailMedia({ project, mode: 'images' });
+      setActiveImageIndex(0);
     }
   };
 
@@ -177,22 +181,109 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             className="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-              <div className="text-lg font-semibold text-gray-900">{detailMedia.project.name}</div>
-              <button
-                type="button"
-                onClick={() => setDetailMedia(null)}
-                className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center"
-              >
-                <X className="w-4 h-4" />
-              </button>
+            <div className="flex flex-col gap-3 px-6 py-4 border-b border-gray-100">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-lg font-semibold text-gray-900">{detailMedia.project.name}</div>
+                  <div className="text-xs text-gray-500">
+                    {detailHasVideo && detailHasImages
+                      ? '视频与图片详情'
+                      : detailMedia.mode === 'images'
+                      ? '图片详情'
+                      : '视频详情'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDetailMedia(null)}
+                  className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              {detailHasVideo && detailHasImages && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setDetailMedia({ project: detailMedia.project, mode: 'video' })}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border ${detailMedia.mode === 'video' ? 'bg-primary-500 text-white border-primary-500' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}
+                  >
+                    视频
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDetailMedia({ project: detailMedia.project, mode: 'images' });
+                      setActiveImageIndex(0);
+                    }}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border ${detailMedia.mode === 'images' ? 'bg-primary-500 text-white border-primary-500' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}
+                  >
+                    图片
+                  </button>
+                </div>
+              )}
             </div>
             <div className="p-6">
-              {detailMedia.mode === 'images' && detailMedia.project.detailImages && (
+              {detailMedia.mode === 'video' && detailHasVideo && (
+                <div className="flex flex-col gap-4 lg:flex-row">
+                  {detailHasImages && (
+                    <aside className="w-full lg:w-44 flex-shrink-0 rounded-3xl border border-gray-200 bg-gray-50 p-4 space-y-4">
+                      <div className="space-y-1">
+                        <div className="text-xs text-gray-500 uppercase tracking-[0.2em]">图片预览</div>
+                        <div className="text-sm font-semibold text-gray-900">共 {detailMedia.project.detailImages!.length} 张</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDetailMedia({ project: detailMedia.project, mode: 'images' });
+                          setActiveImageIndex(0);
+                        }}
+                        className="w-full rounded-full border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                      >
+                        切换到图片模式
+                      </button>
+                      <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+                        {detailMedia.project.detailImages!.map((img, index) => (
+                          <button
+                            key={img}
+                            type="button"
+                            onClick={() => {
+                              setActiveImageIndex(index);
+                              setDetailMedia({ project: detailMedia.project, mode: 'images' });
+                            }}
+                            className="rounded-2xl overflow-hidden border border-gray-200"
+                          >
+                            <img src={img} alt={`thumb-${index}`} className="w-full h-20 object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                    </aside>
+                  )}
+
+                  <div className="flex-1">
+                    <button
+                      type="button"
+                      onClick={() => setZoomMediaUrl(detailMedia.project.detailVideoUrl!)}
+                      className="w-full rounded-3xl overflow-hidden border border-gray-100 bg-black"
+                    >
+                      <video
+                        ref={videoRef}
+                        src={detailMedia.project.detailVideoUrl}
+                        controls
+                        muted
+                        loop
+                        className="w-full max-h-[600px] object-contain"
+                        onMouseEnter={() => { void videoRef.current?.play(); }}
+                        onMouseLeave={() => { videoRef.current?.pause(); }}
+                      />
+                    </button>
+                  </div>
+                </div>
+              )}
+              {detailMedia.mode === 'images' && detailHasImages && (
                 <div className="flex gap-4">
-                  {/* Left Thumbnails */}
                   <div className="w-24 flex-shrink-0 flex flex-col gap-2 max-h-[600px] overflow-y-auto">
-                    {detailMedia.project.detailImages.map((img, i) => (
+                    {detailMedia.project.detailImages!.map((img, i) => (
                       <button
                         key={img}
                         type="button"
@@ -203,8 +294,7 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
                       </button>
                     ))}
                   </div>
-                  
-                  {/* Main Image */}
+
                   <div className="flex-1">
                     <button
                       type="button"
@@ -215,24 +305,6 @@ export function AllProductsModal({ isOpen, onClose }: Props) {
                     </button>
                   </div>
                 </div>
-              )}
-              {detailMedia.mode === 'video' && detailMedia.project.detailVideoUrl && (
-                <button
-                  type="button"
-                  onClick={() => setZoomMediaUrl(detailMedia.project.detailVideoUrl!)}
-                  className="w-full rounded-xl overflow-hidden border border-gray-100 bg-black"
-                >
-                  <video
-                    ref={videoRef}
-                    src={detailMedia.project.detailVideoUrl}
-                    controls
-                    muted
-                    loop
-                    className="w-full h-[420px] object-cover"
-                    onMouseEnter={() => { void videoRef.current?.play(); }}
-                    onMouseLeave={() => { videoRef.current?.pause(); }}
-                  />
-                </button>
               )}
             </div>
           </motion.div>
